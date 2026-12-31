@@ -136,6 +136,33 @@ export function ContactGuestbook({ copy, playClick }) {
                   <ArrowUpRight size={16} color="#64748b" />
                 </a>
               ))}
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="social-link-card"
+                onClick={() => playClick('click')}
+              >
+                <div className="social-link-left">
+                  <span
+                    style={{
+                      width: 26,
+                      height: 26,
+                      borderRadius: 8,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      background: 'rgba(44, 103, 237, 0.2)',
+                      color: '#60a5fa',
+                    }}
+                  >
+                    <Mail size={15} />
+                  </span>
+                  <div>
+                    <div className="social-link-name">Email</div>
+                    <div className="social-link-handle">{SITE_CONFIG.email}</div>
+                  </div>
+                </div>
+                <ArrowUpRight size={16} color="#64748b" />
+              </a>
             </div>
           </div>
         </div>

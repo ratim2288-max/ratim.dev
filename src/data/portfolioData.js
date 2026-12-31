@@ -18,8 +18,8 @@ export const SITE_CONFIG = {
   lanyardVerticalTag: 'WEB DEVELOPMENT',
   lanyardFooterNote: 'Crafting digital solutions',
   lanyardPhotoUrl: '/images/ratim-badge-front.png',
-  siteUrl: 'https://ratim.dev',
-  email: 'hello@ratim.dev',
+  siteUrl: 'https://www.ratim.tech',
+  email: 'ratimdev01@gmail.com',
   location: {
     en: 'Dhaka, Bangladesh',
     bn: 'ঢাকা, বাংলাদেশ',
@@ -32,14 +32,14 @@ export const SITE_CONFIG = {
     {
       id: 'github',
       name: 'GitHub',
-      handle: '@ratimdev',
-      url: 'https://github.com/ratimdev',
+      handle: '@ratim2288-max',
+      url: 'https://github.com/ratim2288-max',
     },
     {
       id: 'instagram',
       name: 'Instagram',
-      handle: '@ratimdev_',
-      url: 'https://instagram.com/ratimdev_',
+      handle: '@ratimislam8',
+      url: 'https://www.instagram.com/ratimislam8',
     },
     {
       id: 'tiktok',
@@ -424,8 +424,8 @@ export const PROJECTS = [
       'Android Studio',
       'Vercel',
     ],
-    liveUrl: 'https://github.com/ratimdev',
-    repoUrl: 'https://github.com/ratimdev',
+    liveUrl: 'https://github.com/ratim2288-max',
+    repoUrl: 'https://github.com/ratim2288-max',
   },
   {
     slug: 'ai-article-studio',
@@ -443,8 +443,8 @@ export const PROJECTS = [
       bn: 'AI Article Studio প্রম্পট টেমপ্লেট, SEO স্কোরিং, ড্রাফট ম্যানেজমেন্ট এবং এক-ক্লিকে পাবলিশিং সুবিধাসহ পুরো আর্টিকেল ওয়ার্কফ্লোকে সহজ ও দ্রুত করে তোলে।',
     },
     technologies: ['React', 'JavaScript', 'Vite', 'Supabase', 'Python', 'Vercel'],
-    liveUrl: 'https://github.com/ratimdev',
-    repoUrl: 'https://github.com/ratimdev',
+    liveUrl: 'https://github.com/ratim2288-max',
+    repoUrl: 'https://github.com/ratim2288-max',
   },
   {
     slug: 'student-hub-cms',
@@ -462,8 +462,8 @@ export const PROJECTS = [
       bn: 'শিক্ষার্থী ডেটা পোর্টাল স্প্রেডশিটের ঝামেলা কমিয়ে দ্রুত ও সার্চযোগ্য ড্যাশবোর্ড সুবিধা দেয়। এখান থেকে উপস্থিতি, মাসিক রিপোর্ট ও ক্লাস নোটিশ সহজেই পরিচালনা করা যায়।',
     },
     technologies: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL', 'Git', 'GitHub'],
-    liveUrl: 'https://github.com/ratimdev',
-    repoUrl: 'https://github.com/ratimdev',
+    liveUrl: 'https://github.com/ratim2288-max',
+    repoUrl: 'https://github.com/ratim2288-max',
   },
 ];
 
