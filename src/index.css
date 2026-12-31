@@ -513,6 +513,23 @@ section[id] {
   transform: translateY(0);
 }
 
+.btn-primary:focus {
+  outline: none;
+}
+
+.btn-primary:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(56, 189, 248, 0.42),
+    0 12px 30px rgba(37, 99, 235, 0.52);
+}
+
+.btn-primary:disabled {
+  opacity: 0.72;
+  cursor: wait;
+  transform: none;
+}
+
 .btn-primary.btn-rect {
   border-radius: 12px;
 }

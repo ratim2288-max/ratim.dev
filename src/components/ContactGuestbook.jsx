@@ -9,26 +9,85 @@ import {
 import { SITE_CONFIG } from '../data/portfolioData';
 import { BrandSocialIcon } from './BrandIcons';
 
-export function ContactGuestbook({ copy, playClick }) {
+export function ContactGuestbook({ copy, lang = 'en', playClick }) {
   // Contact Form state
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [contactMsg, setContactMsg] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [sending, setSending] = useState(false);
   const [contactStatus, setContactStatus] = useState(null);
 
-  const handleContactSubmit = (e) => {
+  const handleContactSubmit = async (e) => {
     e.preventDefault();
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail.trim());
-    if (!contactName.trim() || !emailOk || !contactMsg.trim()) {
+    if (sending) return;
+    // Basic bot honeypot check
+    if (honeypot.trim()) return;
+
+    const cleanName = contactName.trim();
+    const cleanEmail = contactEmail.trim();
+    const cleanMsg = contactMsg.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail);
+    if (!cleanName || !emailOk || !cleanMsg) {
       setContactStatus({ type: 'err', text: copy.contact.validationError });
       playClick('click');
       return;
     }
-    setContactStatus({ type: 'ok', text: copy.contact.sentSuccess });
-    setContactName('');
-    setContactEmail('');
-    setContactMsg('');
-    playClick('success');
+
+    setSending(true);
+    setContactStatus(null);
+    try {
+      const res = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(SITE_CONFIG.email)}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: cleanName,
+            email: cleanEmail,
+            message: cleanMsg,
+            _replyto: cleanEmail,
+            _subject: `New Portfolio Message from ${cleanName}`,
+            _template: 'table',
+          }),
+        }
+      );
+
+      const data = await res.json().catch(() => ({}));
+      const ok = res.ok && (data.success === true || data.success === 'true');
+      const msgText = String(data.message || '');
+
+      if (ok) {
+        setContactStatus({ type: 'ok', text: copy.contact.sentSuccess });
+        setContactName('');
+        setContactEmail('');
+        setContactMsg('');
+        playClick('success');
+      } else if (/activat/i.test(msgText)) {
+        setContactStatus({
+          type: 'ok',
+          text: `Activation link sent to ${SITE_CONFIG.email} — please check inbox/spam and click Activate once to receive all messages.`,
+        });
+        playClick('success');
+      } else {
+        setContactStatus({
+          type: 'err',
+          text: `Could not send right now. Please email ${SITE_CONFIG.email} directly.`,
+        });
+        playClick('click');
+      }
+    } catch {
+      setContactStatus({
+        type: 'err',
+        text: `Network error — please try again or email ${SITE_CONFIG.email} directly.`,
+      });
+      playClick('click');
+    } finally {
+      setSending(false);
+    }
   };
 
   const socialOrder = ['instagram', 'tiktok', 'github'];
@@ -48,6 +107,17 @@ export function ContactGuestbook({ copy, playClick }) {
             <p className="contact-subtitle">{copy.contact.cardSubtitle}</p>
 
             <form onSubmit={handleContactSubmit} noValidate>
+              {/* Hidden honeypot input to block simple spam bots */}
+              <input
+                type="text"
+                name="_honey"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
+              />
               <div className="field-group">
                 <label className="field-label" htmlFor="contact-name">
                   {copy.contact.nameLabel}
@@ -100,9 +170,9 @@ export function ContactGuestbook({ copy, playClick }) {
                 </div>
               </div>
 
-              <button type="submit" className="btn-primary btn-full">
+              <button type="submit" className="btn-primary btn-full" disabled={sending}>
                 <Send size={15} />
-                <span>{copy.contact.sendBtn}</span>
+                <span>{sending ? 'Sending...' : copy.contact.sendBtn}</span>
               </button>
 
               {contactStatus && (
