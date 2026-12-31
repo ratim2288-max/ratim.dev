@@ -150,13 +150,13 @@ function createBackCardTexture() {
   ctx.stroke();
 
   // Top-left dark navy chip matching front JUNIOR badge
-  drawRoundedRect(ctx, 48, 42, 186, 46, 6);
+  drawRoundedRect(ctx, 48, 42, 232, 46, 6);
   ctx.fillStyle = '#0d1a33';
   ctx.fill();
   ctx.fillStyle = '#f2eee7';
-  ctx.font = '800 24px "Space Grotesk", Arial, sans-serif';
+  ctx.font = '800 21px "Space Grotesk", Arial, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('PASS • 2027', 141, 74);
+  ctx.fillText('PASS • 2026–2027', 164, 72);
 
   // Top-right matching </> hexagon badge identical to front card
   drawHexagon(ctx, 718, 65, 32);

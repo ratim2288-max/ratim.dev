@@ -27,7 +27,7 @@ export const SITE_CONFIG = {
   spotifyPlaylistUrl: 'https://open.spotify.com/playlist/37i9dQZF1DX5trt9i14X7j',
   spotifyEmbedUrl:
     'https://open.spotify.com/embed/playlist/37i9dQZF1DX5trt9i14X7j?utm_source=generator&theme=0',
-  copyright: '© 2027 Shariful Islam Ratim. All rights reserved.',
+  copyright: '© 2026–2027 Shariful Islam Ratim. All rights reserved.',
   socials: [
     {
       id: 'github',
