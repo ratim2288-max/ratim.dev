@@ -21,7 +21,7 @@ export const SITE_CONFIG = {
   siteUrl: 'https://www.ratim.tech',
   email: 'ratimdev01@gmail.com',
   // Free instant email delivery key from https://web3forms.com/ (leave blank for mailto fallback)
-  web3formsKey: '',
+  web3formsKey: 'c5674400-7cae-4a8a-af8c-50a98dd7b1ce',
   location: {
     en: 'Dhaka, Bangladesh',
     bn: 'ঢাকা, বাংলাদেশ',
