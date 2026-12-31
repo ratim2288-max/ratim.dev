@@ -20,6 +20,8 @@ export const SITE_CONFIG = {
   lanyardPhotoUrl: '/images/ratim-badge-front.png',
   siteUrl: 'https://www.ratim.tech',
   email: 'ratimdev01@gmail.com',
+  // Free instant email delivery key from https://web3forms.com/ (leave blank for mailto fallback)
+  web3formsKey: '',
   location: {
     en: 'Dhaka, Bangladesh',
     bn: 'ঢাকা, বাংলাদেশ',

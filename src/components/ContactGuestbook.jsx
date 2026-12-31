@@ -34,43 +34,53 @@ export function ContactGuestbook({ copy, lang = 'en', playClick }) {
       return;
     }
 
+    const accessKey =
+      import.meta.env.VITE_WEB3FORMS_KEY || SITE_CONFIG.web3formsKey || '';
+
+    // If Web3Forms key is not configured yet, open a pre-filled email draft instead of failing
+    if (!accessKey) {
+      const subject = encodeURIComponent(`Portfolio Message from ${cleanName}`);
+      const body = encodeURIComponent(
+        `Name: ${cleanName}\nEmail: ${cleanEmail}\n\n${cleanMsg}`
+      );
+      window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
+      setContactStatus({
+        type: 'ok',
+        text: `Opening email draft to ${SITE_CONFIG.email} — send to finish!`,
+      });
+      setContactName('');
+      setContactEmail('');
+      setContactMsg('');
+      playClick('success');
+      return;
+    }
+
     setSending(true);
     setContactStatus(null);
     try {
-      const res = await fetch(
-        `https://formsubmit.co/ajax/${encodeURIComponent(SITE_CONFIG.email)}`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            name: cleanName,
-            email: cleanEmail,
-            message: cleanMsg,
-            _replyto: cleanEmail,
-            _subject: `New Portfolio Message from ${cleanName}`,
-            _template: 'table',
-          }),
-        }
-      );
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: cleanName,
+          email: cleanEmail,
+          message: cleanMsg,
+          subject: `New Portfolio Message from ${cleanName}`,
+          from_name: 'Ratim.tech Portfolio',
+          botcheck: '',
+        }),
+      });
 
       const data = await res.json().catch(() => ({}));
-      const ok = res.ok && (data.success === true || data.success === 'true');
-      const msgText = String(data.message || '');
-
-      if (ok) {
+      if (res.ok && data.success) {
         setContactStatus({ type: 'ok', text: copy.contact.sentSuccess });
         setContactName('');
         setContactEmail('');
         setContactMsg('');
-        playClick('success');
-      } else if (/activat/i.test(msgText)) {
-        setContactStatus({
-          type: 'ok',
-          text: `Activation link sent to ${SITE_CONFIG.email} — please check inbox/spam and click Activate once to receive all messages.`,
-        });
         playClick('success');
       } else {
         setContactStatus({
