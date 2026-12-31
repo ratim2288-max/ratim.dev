@@ -7,6 +7,7 @@ import { TechLogo } from './BrandIcons';
 const TECH_BRAND_RGB = {
   react: '97, 218, 251',
   javascript: '247, 223, 30',
+  typescript: '49, 120, 198',
   html5: '227, 79, 38',
   css3: '38, 77, 228',
   threejs: '165, 180, 252',
@@ -16,8 +17,11 @@ const TECH_BRAND_RGB = {
   supabase: '62, 207, 142',
   firebase: '255, 166, 17',
   vscode: '0, 122, 204',
+  claudecode: '217, 119, 87',
   git: '240, 80, 50',
   github: '226, 232, 240',
+  flutter: '2, 125, 253',
+  dart: '1, 117, 194',
   vite: '189, 52, 254',
   vercel: '255, 255, 255',
 };
@@ -38,7 +42,6 @@ export function PortfolioSection({
   const tabs = [
     { id: 'projects', icon: Code2, label: copy.portfolio.tabs.projects },
     { id: 'certificates', icon: Award, label: copy.portfolio.tabs.certificates },
-    { id: 'achievements', icon: Trophy, label: copy.portfolio.tabs.achievements },
     { id: 'techstack', icon: Cpu, label: copy.portfolio.tabs.techstack },
   ];
 

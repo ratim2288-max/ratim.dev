@@ -1433,8 +1433,9 @@ html[data-lang="bn"] .hero-title {
 
 .folders-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 34px;
+  grid-template-columns: repeat(2, minmax(0, 340px));
+  justify-content: center;
+  gap: 56px;
   align-items: end;
 }
 
@@ -2402,10 +2403,19 @@ html[data-lang="bn"] .hero-title {
   box-shadow: 0 32px 90px rgba(0, 0, 0, 0.8);
 }
 
-.lightbox-card svg {
+.lightbox-card svg,
+.lightbox-card .cert-artwork-img {
   width: 100%;
   height: auto;
   display: block;
+}
+
+.cert-artwork-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #ffffff;
 }
 
 .lightbox-close {
@@ -2912,8 +2922,9 @@ html[data-lang="bn"] .hero-title {
     grid-template-columns: 1fr;
   }
   .folders-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 300px));
+    justify-content: center;
+    gap: 28px;
   }
   .projects-grid,
   .certs-grid {
@@ -3107,11 +3118,11 @@ html[data-lang="bn"] .hero-title {
     font-size: clamp(2rem, 8.8vw, 2.6rem);
   }
 
-  /* Compact 4-column portfolio tabs on mobile (supports English & Bangla) */
+  /* Compact 3-column portfolio tabs on mobile (supports English & Bangla) */
   .portfolio-tabs {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;
     padding: 5px;
   }

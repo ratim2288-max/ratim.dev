@@ -1,6 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import QRCode from 'qrcode';
 import { SITE_CONFIG } from '../data/portfolioData';
+
+function getPortfolioQrUrl() {
+  if (typeof window !== 'undefined') {
+    const { origin, hostname } = window.location;
+    const isLocal =
+      hostname === 'localhost' ||
+      hostname === '127.0.0.1' ||
+      hostname === '0.0.0.0' ||
+      hostname.endsWith('.local');
+    if (origin && /^https?:\/\//i.test(origin) && !isLocal) {
+      return origin;
+    }
+  }
+  return SITE_CONFIG.siteUrl || 'https://ratim.dev';
+}
 
 function drawRoundedRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -154,19 +170,32 @@ function createBackCardTexture() {
   ctx.textAlign = 'center';
   ctx.fillText('</>', 718, 73);
 
-  // Wireframe node frame mirroring front DEVELOPER border
-  ctx.strokeStyle = 'rgba(15, 23, 42, 0.22)';
+  // Subtle subtitle above the giant full-card QR code
+  ctx.fillStyle = '#0f172a';
+  ctx.font = '800 32px "Space Grotesk", Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('SHARIFUL ISLAM RATIM', 400, 140);
+
+  drawRoundedRect(ctx, 224, 158, 352, 36, 18);
+  ctx.fillStyle = '#2563eb';
+  ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 17px "JetBrains Mono", monospace';
+  ctx.fillText('SCAN TO VISIT WEBSITE', 400, 182);
+
+  // Wireframe node frame surrounding the full-card QR panel
+  ctx.strokeStyle = 'rgba(15, 23, 42, 0.2)';
   ctx.lineWidth = 2;
-  drawRoundedRect(ctx, 48, 128, 704, 412, 8);
+  drawRoundedRect(ctx, 52, 212, 696, 696, 36);
   ctx.stroke();
 
   [
-    [48, 128],
-    [752, 128],
-    [48, 540],
-    [752, 540],
-    [400, 128],
-    [400, 540],
+    [52, 212],
+    [748, 212],
+    [52, 908],
+    [748, 908],
+    [400, 212],
+    [400, 908],
   ].forEach(([nx, ny]) => {
     ctx.beginPath();
     ctx.arc(nx, ny, 7.5, 0, Math.PI * 2);
@@ -174,128 +203,73 @@ function createBackCardTexture() {
     ctx.fill();
   });
 
-  ctx.beginPath();
-  ctx.moveTo(234, 65);
-  ctx.lineTo(400, 65);
-  ctx.lineTo(400, 128);
-  ctx.strokeStyle = 'rgba(37, 99, 235, 0.28)';
-  ctx.lineWidth = 1.8;
-  ctx.stroke();
-
-  // Crisp center emblem ring + bold R monogram
-  ctx.beginPath();
-  ctx.arc(400, 272, 86, 0, Math.PI * 2);
-  ctx.fillStyle = '#eff6ff';
-  ctx.fill();
-  ctx.strokeStyle = '#2563eb';
-  ctx.lineWidth = 4.5;
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.arc(400, 272, 102, -0.5, 2.3);
-  ctx.strokeStyle = 'rgba(15, 23, 42, 0.22)';
-  ctx.lineWidth = 1.8;
-  ctx.stroke();
-
-  ctx.fillStyle = '#0f172a';
-  ctx.font = '800 84px "Space Grotesk", Arial, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText('R', 400, 300);
-
-  // Full name in crisp deep navy
-  ctx.fillStyle = '#0f172a';
-  ctx.font = '800 44px "Space Grotesk", Arial, sans-serif';
-  ctx.fillText('SHARIFUL ISLAM RATIM', 400, 442);
-
-  drawRoundedRect(ctx, 178, 466, 444, 44, 22);
-  ctx.fillStyle = '#2563eb';
-  ctx.fill();
-
+  // GIANT full-card scannable QR code filling the heart of the back card
+  const qrUrl = getPortfolioQrUrl();
+  const qrDisplayHost = qrUrl.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+  const boxX = 76;
+  const boxY = 236;
+  const boxSize = 648;
+  drawRoundedRect(ctx, boxX, boxY, boxSize, boxSize, 28);
   ctx.fillStyle = '#ffffff';
-  ctx.font = '700 20px "JetBrains Mono", monospace';
-  ctx.fillText('FULL-STACK WEB DEVELOPER', 400, 495);
-
-  // Clean soft off-white info card matching front paper family
-  drawRoundedRect(ctx, 48, 574, 704, 168, 14);
-  ctx.fillStyle = '#f8f6f2';
   ctx.fill();
-  ctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
-  ctx.lineWidth = 1.6;
+  ctx.strokeStyle = 'rgba(15, 23, 42, 0.16)';
+  ctx.lineWidth = 2.5;
   ctx.stroke();
 
-  const specs = [
-    ['STACK', 'React  •  Three.js  •  JS  •  Node'],
-    ['FOCUS', 'Web Development  &  Interactive 3D'],
-    ['CONTACT', `${SITE_CONFIG.email}  •  Dhaka, BD`],
-  ];
-  specs.forEach(([label, val], idx) => {
-    const sy = 620 + idx * 48;
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#2563eb';
-    ctx.font = '700 17px "JetBrains Mono", monospace';
-    ctx.fillText(label, 84, sy);
+  try {
+    const qr = QRCode.create(qrUrl, { errorCorrectionLevel: 'H' });
+    const count = qr.modules.size;
+    const quiet = 2;
+    const pad = 22;
+    const drawArea = boxSize - pad * 2;
+    const cellSz = drawArea / (count + quiet * 2);
+    const qrStartX = boxX + pad + quiet * cellSz;
+    const qrStartY = boxY + pad + quiet * cellSz;
+
     ctx.fillStyle = '#0f172a';
-    ctx.font = '600 21px "Inter", Arial, sans-serif';
-    ctx.fillText(val, 210, sy);
-    if (idx < 2) {
-      ctx.beginPath();
-      ctx.moveTo(84, sy + 18);
-      ctx.lineTo(716, sy + 18);
-      ctx.strokeStyle = 'rgba(15, 23, 42, 0.08)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    }
-  });
-
-  // Crisp bordered QR card matched to front off-white family
-  drawRoundedRect(ctx, 48, 774, 178, 178, 16);
-  ctx.fillStyle = '#f8f6f2';
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(15, 23, 42, 0.18)';
-  ctx.lineWidth = 2;
-  ctx.stroke();
-  ctx.fillStyle = '#0f172a';
-  const qrOriginX = 68;
-  const qrOriginY = 794;
-  const qrCells = 11;
-  const cellSz = 138 / qrCells;
-  for (let r = 0; r < qrCells; r++) {
-    for (let c = 0; c < qrCells; c++) {
-      const finder =
-        (r < 3 && c < 3) || (r < 3 && c >= qrCells - 3) || (r >= qrCells - 3 && c < 3);
-      const pattern = (r * 13 + c * 7 + (r ^ c)) % 3 === 0;
-      if (finder || pattern) {
-        ctx.fillRect(
-          qrOriginX + c * cellSz + 0.5,
-          qrOriginY + r * cellSz + 0.5,
-          cellSz - 1,
-          cellSz - 1
-        );
+    for (let r = 0; r < count; r++) {
+      for (let c = 0; c < count; c++) {
+        if (qr.modules.get(r, c)) {
+          const mx = qrStartX + c * cellSz;
+          const my = qrStartY + r * cellSz;
+          // Overlap by 0.6px so sub-pixel rounding never creates white hairline gaps
+          ctx.fillRect(mx - 0.2, my - 0.2, cellSz + 0.6, cellSz + 0.6);
+        }
       }
     }
+
+    // Small crisp center R monogram badge (safe under QR errorCorrectionLevel: 'H' = 30%!)
+    const midX = boxX + boxSize / 2;
+    const midY = boxY + boxSize / 2;
+    ctx.beginPath();
+    ctx.arc(midX, midY, 54, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(midX, midY, 44, 0, Math.PI * 2);
+    ctx.fillStyle = '#0d1a33';
+    ctx.fill();
+    ctx.strokeStyle = '#2563eb';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 44px "Space Grotesk", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('R', midX, midY + 15);
+  } catch {
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '800 40px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('RATIM.DEV', boxX + boxSize / 2, boxY + boxSize / 2 + 12);
   }
 
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#0f172a';
-  ctx.font = '800 22px "Space Grotesk", Arial, sans-serif';
-  ctx.fillText('VERIFIED CREATOR ID', 262, 816);
-  ctx.fillStyle = '#475569';
-  ctx.font = '600 18px "JetBrains Mono", monospace';
-  ctx.fillText('ID: SIR-DEV-2026-BD', 262, 848);
-
-  let bx = 262;
-  ctx.fillStyle = '#0f172a';
-  for (let i = 0; i < 48; i++) {
-    const bw = i % 5 === 0 ? 7 : i % 2 === 0 ? 3 : 4;
-    if (bx + bw > 748) break;
-    ctx.fillRect(bx, 874, bw, 58);
-    bx += bw + (i % 3 === 0 ? 6 : 4);
-  }
+  // Live website URL label right under the giant QR card
   ctx.fillStyle = '#2563eb';
-  ctx.font = '600 16px "JetBrains Mono", monospace';
-  ctx.fillText('ratim.dev  •  github.com/ratimdev', 262, 954);
+  ctx.textAlign = 'center';
+  ctx.font = '700 24px "JetBrains Mono", monospace';
+  ctx.fillText(qrDisplayHost, 400, 954);
 
-  // Clean bright white footer band with hairline divider & bold navy branding (100% white look!)
+  // Clean off-white footer band with hairline divider & bold navy branding
   ctx.beginPath();
   ctx.moveTo(48, 994);
   ctx.lineTo(752, 994);
@@ -828,7 +802,7 @@ export function Lanyard3D({ introReady = true }) {
     const onPointerUp = () => {
       if (!state.dragging) return;
       state.dragging = false;
-      // Clean click/tap on the card flips it to the white back side (and back again!)
+      // Clean click/tap anywhere on the card (front or back) flips Front <-> Back
       if (movedDist < 7) {
         toggleFlip();
       } else {

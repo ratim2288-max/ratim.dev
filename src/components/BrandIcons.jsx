@@ -85,6 +85,24 @@ export function TechLogo({ name, size = 40 }) {
           <text x="27" y="36" textAnchor="middle" fill="#111" fontFamily="Space Grotesk, sans-serif" fontWeight="800" fontSize="20">JS</text>
         </svg>
       );
+    case 'typescript':
+    case 'ts':
+      return (
+        <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="4" y="4" width="40" height="40" rx="6" fill="#3178c6" />
+          <text x="27" y="36" textAnchor="middle" fill="#ffffff" fontFamily="Space Grotesk, sans-serif" fontWeight="800" fontSize="20">TS</text>
+        </svg>
+      );
+    case 'java':
+      return (
+        <svg width={size} height={size} viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M22 7c2.2 2.4-2.8 4.4 0 7.6 1.2 1.3.4 2.8-.6 4" stroke="#ef4444" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M27.5 9c1.8 2-2.2 3.8 0 6.4" stroke="#f97316" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M13 23h20v6c0 5.5-4.5 10-10 10s-10-4.5-10-10v-6z" fill="#0ea5e9" opacity="0.2" stroke="#38bdf8" strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M33 25h2.5a4 4 0 0 1 0 8H32.5" stroke="#38bdf8" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M10 41c4.5 2 21.5 2 26 0" stroke="#ef4444" strokeWidth="2.6" strokeLinecap="round" />
+        </svg>
+      );
     case 'html5':
     case 'html':
       return (
@@ -172,10 +190,40 @@ export function TechLogo({ name, size = 40 }) {
       );
     case 'vscode':
       return (
-        <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M35 6l7 3v30l-7 3-20-16L35 6z" fill="#007acc" />
-          <path d="M8 17l7-4 20 20-7 5L8 17z" fill="#1f9cf0" />
-          <path d="M8 31l7 4 20-20-7-5L8 31z" fill="#0065a9" />
+        <svg width={size} height={size} viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          {/* Lower-left to upper-right back ribbon */}
+          <path
+            d="M33.2 5.5L5.6 29.4a1.6 1.6 0 0 0-.1 2.3l2.2 2.1a1.6 1.6 0 0 0 2.2.1l23.3-17.8V5.5z"
+            fill="#0065a9"
+          />
+          {/* Upper-left to lower-right front ribbon */}
+          <path
+            d="M33.2 42.5L5.6 18.6a1.6 1.6 0 0 1-.1-2.3l2.2-2.1a1.6 1.6 0 0 1 2.2-.1l23.3 17.8v10.6z"
+            fill="#007acc"
+          />
+          {/* Crisp right vertical spine connecting both folds seamlessly */}
+          <path
+            d="M33.2 5.5a2.3 2.3 0 0 1 2-.1l6.1 2.9a2.4 2.4 0 0 1 1.4 2.2v27a2.4 2.4 0 0 1-1.4 2.2l-6.1 2.9a2.3 2.3 0 0 1-2-.1V5.5z"
+            fill="#1f9cf0"
+          />
+        </svg>
+      );
+    case 'claudecode':
+      return (
+        <svg width={size} height={size} viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <g stroke="#d97757" strokeWidth="3.6" strokeLinecap="round">
+            <line x1="24" y1="6" x2="24" y2="17" />
+            <line x1="24" y1="31" x2="24" y2="42" />
+            <line x1="8.4" y1="15" x2="17.9" y2="20.5" />
+            <line x1="30.1" y1="27.5" x2="39.6" y2="33" />
+            <line x1="39.6" y1="15" x2="30.1" y2="20.5" />
+            <line x1="17.9" y1="27.5" x2="8.4" y2="33" />
+            <line x1="15" y1="8.4" x2="20.5" y2="17.9" />
+            <line x1="27.5" y1="30.1" x2="33" y2="39.6" />
+            <line x1="33" y1="8.4" x2="27.5" y2="17.9" />
+            <line x1="20.5" y1="30.1" x2="15" y2="39.6" />
+          </g>
+          <circle cx="24" cy="24" r="5.5" fill="#d97757" />
         </svg>
       );
     case 'androidstudio':
@@ -198,6 +246,25 @@ export function TechLogo({ name, size = 40 }) {
       );
     case 'github':
       return <BrandSocialIcon id="github" size={size * 0.9} />;
+    case 'flutter':
+      return (
+        <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M27.6 5L9 23.6l5.7 5.7L39 5H27.6z" fill="#54c5f8" />
+          <path d="M27.6 22.1L17.6 32.1l5.7 5.8 5.7-5.8L39 22.1H27.6z" fill="#54c5f8" />
+          <path d="M23.3 37.9L27.6 42.2H39l-10-10-5.7 5.7z" fill="#01579b" />
+          <path d="M17.6 32.1l5.7-5.7 5.7 5.7-5.7 5.8-5.7-5.8z" fill="#29b6f6" />
+        </svg>
+      );
+    case 'dart':
+      return (
+        <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M12.2 12.2L26 6l14 14v14l-6 6H20L6 26l6.2-13.8z" fill="#0175c2" />
+          <path d="M12.2 12.2L26 6l14 14H20L12.2 12.2z" fill="#29b6f6" />
+          <path d="M6 26l14 14V20L6 26z" fill="#02569b" />
+          <path d="M20 20h20v14l-6 6H20V20z" fill="#13b9fd" opacity="0.22" />
+          <path d="M12.2 12.2L20 20v20l14 0 6-6V20L26 6 12.2 12.2z" fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth="1" />
+        </svg>
+      );
     case 'vite':
       return (
         <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">

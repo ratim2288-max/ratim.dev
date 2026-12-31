@@ -18,6 +18,7 @@ export const SITE_CONFIG = {
   lanyardVerticalTag: 'WEB DEVELOPMENT',
   lanyardFooterNote: 'Crafting digital solutions',
   lanyardPhotoUrl: '/images/ratim-badge-front.png',
+  siteUrl: 'https://ratim.dev',
   email: 'hello@ratim.dev',
   location: {
     en: 'Dhaka, Bangladesh',
@@ -468,76 +469,65 @@ export const PROJECTS = [
 
 export const CERTIFICATES = [
   {
-    id: 'cert-1',
-    variant: 'gold',
-    issuer: 'TechCraft Academy',
+    id: 'cert-nextlevel-vibe-coding',
+    imageUrl: '/images/cert-nextlevel-vibe-coding.png',
+    issuer: 'NextLevel.bd',
     title: {
-      en: 'Frontend Web Engineering Internship',
-      bn: 'ফ্রন্টএন্ড ওয়েব ইঞ্জিনিয়ারিং ইন্টার্নশিপ',
+      en: 'Full Stack Vibe Coding - Create Anything Using AI',
+      bn: 'ফুল স্ট্যাক ভাইব কোডিং - AI দিয়ে যেকোনো কিছু তৈরি',
     },
     subtitle: {
-      en: 'Completed 6 months of production React & UI engineering',
-      bn: '৬ মাসের প্রোডাকশন React ও UI ইঞ্জিনিয়ারিং সম্পন্ন',
+      en: 'Successfully completed online course (18+ Hours) • Signed by Md Sabuj',
+      bn: 'অনলাইন কোর্স সম্পন্ন (১৮+ ঘণ্টা) • স্বাক্ষর: Md Sabuj',
     },
-    date: '2026',
-    code: 'TCA-2026-8412',
-  },
-  {
-    id: 'cert-2',
-    variant: 'udemy-blue',
-    issuer: 'Udemy',
-    title: {
-      en: 'CSS & JavaScript Crash Course',
-      bn: 'CSS ও JavaScript ক্র্যাশ কোর্স',
-    },
-    subtitle: {
-      en: 'Modern responsive layouts, animations & ES6+ mastery',
-      bn: 'আধুনিক রেসপন্সিভ লেআউট, অ্যানিমেশন ও ES6+',
-    },
-    date: '2025',
-    code: 'UC-9942-CSSJS',
-  },
-  {
-    id: 'cert-3',
-    variant: 'udemy-dark',
-    issuer: 'Udemy',
-    title: {
-      en: 'Creative Web & Security Fundamentals',
-      bn: 'ক্রিয়েটিভ ওয়েব ও সিকিউরিটি ফান্ডামেন্টালস',
-    },
-    subtitle: {
-      en: 'Interactive 3D basics, web hardening & modern deployment',
-      bn: 'ইন্টারঅ্যাক্টিভ ৩ডি বেসিক, ওয়েব সিকিউরিটি ও ডেপ্লয়মেন্ট',
-    },
-    date: '2025',
-    code: 'UC-5710-WEB3D',
+    date: 'Nov 06, 2026',
+    code: 'NL-MW6VJEE',
   },
 ];
 
 export const ACHIEVEMENTS = [
   {
-    id: 'award-1',
-    variant: 'award-gold',
+    id: 'milestone-1',
+    variant: 'milestone',
     issuer: {
-      en: 'National Code & Science Fest',
-      bn: 'জাতীয় কোড ও বিজ্ঞান উৎসব',
+      en: 'Personal Milestone',
+      bn: 'ব্যক্তিগত মাইলস্টোন',
     },
     title: {
-      en: '3rd Place — Web & Science Competition 2025',
-      bn: '৩য় স্থান — ওয়েব ও বিজ্ঞান প্রতিযোগিতা ২০২৫',
+      en: 'Built 3D Interactive Portfolio',
+      bn: '৩ডি ইন্টারঅ্যাক্টিভ পোর্টফোলিও তৈরি',
     },
     subtitle: {
-      en: 'Awarded for building an interactive educational web app',
-      bn: 'ইন্টারঅ্যাক্টিভ শিক্ষামূলক ওয়েব অ্যাপ তৈরির জন্য পুরস্কৃত',
+      en: 'Designed & developed with React, Three.js, GSAP & real QR pass',
+      bn: 'React, Three.js, GSAP ও রিয়েল QR পাস দিয়ে তৈরি',
     },
-    date: '2025',
-    code: 'NCSF-2025-03',
+    date: '2026',
+    code: 'MS-2026-01',
+  },
+  {
+    id: 'milestone-soon',
+    variant: 'coming-soon',
+    issuer: {
+      en: 'Future Milestones',
+      bn: 'আগামী অর্জন',
+    },
+    title: {
+      en: 'Coming Soon',
+      bn: 'শীঘ্রই আসছে',
+    },
+    subtitle: {
+      en: 'Working toward hackathons, awards & new milestones',
+      bn: 'নতুন হ্যাকাথন, অ্যাওয়ার্ড ও মাইলস্টোনের পথে কাজ চলছে',
+    },
+    date: '2026+',
+    code: 'NEXT-GOAL',
   },
 ];
 
 export const TECH_STACK = [
   { id: 'react', name: 'React' },
   { id: 'javascript', name: 'JavaScript' },
+  { id: 'typescript', name: 'TypeScript' },
   { id: 'html5', name: 'HTML5' },
   { id: 'css3', name: 'CSS3' },
   { id: 'threejs', name: 'Three.js' },
@@ -547,8 +537,11 @@ export const TECH_STACK = [
   { id: 'supabase', name: 'Supabase' },
   { id: 'firebase', name: 'Firebase' },
   { id: 'vscode', name: 'VSCode' },
+  { id: 'claudecode', name: 'Claude Code' },
   { id: 'git', name: 'Git' },
   { id: 'github', name: 'GitHub' },
+  { id: 'flutter', name: 'Flutter' },
+  { id: 'dart', name: 'Dart' },
   { id: 'vite', name: 'Vite' },
   { id: 'vercel', name: 'Vercel' },
 ];

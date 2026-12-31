@@ -7,6 +7,84 @@ export function CertificateArtwork({ item, lang = 'en' }) {
   const issuer =
     typeof item.issuer === 'string' ? item.issuer : item.issuer[lang] || item.issuer.en;
 
+  if (item.imageUrl) {
+    return (
+      <img
+        src={item.imageUrl}
+        alt={`${title} — ${issuer}`}
+        className="cert-artwork-img"
+        draggable="false"
+      />
+    );
+  }
+
+  if (item.variant === 'milestone') {
+    return (
+      <svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={title}>
+        <defs>
+          <linearGradient id={`msBg-${item.id}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#071022" />
+            <stop offset="55%" stopColor="#0d1e3d" />
+            <stop offset="100%" stopColor="#081226" />
+          </linearGradient>
+          <radialGradient id={`msGlow-${item.id}`} cx="50%" cy="32%" r="55%">
+            <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#2563eb" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="640" height="440" fill={`url(#msBg-${item.id})`} />
+        <rect width="640" height="440" fill={`url(#msGlow-${item.id})`} />
+        <rect x="24" y="24" width="592" height="392" rx="18" fill="none" stroke="rgba(56,189,248,0.34)" strokeWidth="2" />
+        <circle cx="320" cy="116" r="38" fill="rgba(44,103,237,0.22)" stroke="#38bdf8" strokeWidth="2.5" />
+        <path d="M320 94l6.8 13.8 15.2 2.2-11 10.7 2.6 15.1-13.6-7.2-13.6 7.2 2.6-15.1-11-10.7 15.2-2.2L320 94z" fill="#38bdf8" />
+        <text x="320" y="190" textAnchor="middle" fill="#7dd3fc" fontSize="13" fontWeight="700" letterSpacing="4" fontFamily="JetBrains Mono, monospace">
+          {String(issuer).toUpperCase()}
+        </text>
+        <text x="320" y="246" textAnchor="middle" fill="#ffffff" fontSize="29" fontWeight="800" fontFamily="Space Grotesk, Hind Siliguri, sans-serif">
+          {title}
+        </text>
+        <text x="320" y="290" textAnchor="middle" fill="#cbd5e1" fontSize="15" fontFamily="Inter, Hind Siliguri, sans-serif">
+          {subtitle}
+        </text>
+        <rect x="220" y="330" width="200" height="38" rx="19" fill="rgba(44,103,237,0.26)" stroke="rgba(56,189,248,0.45)" strokeWidth="1.5" />
+        <text x="320" y="354" textAnchor="middle" fill="#e0f2fe" fontSize="13" fontWeight="700" fontFamily="JetBrains Mono, monospace">
+          {item.date} • {item.code}
+        </text>
+      </svg>
+    );
+  }
+
+  if (item.variant === 'coming-soon') {
+    return (
+      <svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={title}>
+        <defs>
+          <linearGradient id={`csBg-${item.id}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#080d18" />
+            <stop offset="100%" stopColor="#10182b" />
+          </linearGradient>
+        </defs>
+        <rect width="640" height="440" fill={`url(#csBg-${item.id})`} />
+        <rect x="28" y="28" width="584" height="384" rx="18" fill="none" stroke="rgba(148,163,184,0.34)" strokeWidth="2.5" strokeDasharray="10 8" />
+        <circle cx="320" cy="138" r="36" fill="rgba(148,163,184,0.08)" stroke="rgba(56,189,248,0.5)" strokeWidth="2" />
+        <circle cx="320" cy="138" r="10" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
+        <line x1="320" y1="112" x2="320" y2="122" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="320" y1="154" x2="320" y2="164" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="294" y1="138" x2="304" y2="138" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="336" y1="138" x2="346" y2="138" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" />
+        <text x="320" y="228" textAnchor="middle" fill="#ffffff" fontSize="38" fontWeight="800" fontFamily="Space Grotesk, Hind Siliguri, sans-serif">
+          {title}
+        </text>
+        <text x="320" y="272" textAnchor="middle" fill="#94a3b8" fontSize="16" fontFamily="Inter, Hind Siliguri, sans-serif">
+          {subtitle}
+        </text>
+        <rect x="234" y="314" width="172" height="36" rx="18" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.35)" strokeWidth="1.5" />
+        <text x="320" y="337" textAnchor="middle" fill="#7dd3fc" fontSize="12" fontWeight="700" letterSpacing="2" fontFamily="JetBrains Mono, monospace">
+          IN PROGRESS • {item.date}
+        </text>
+      </svg>
+    );
+  }
+
   if (item.variant === 'gold' || item.variant === 'award-gold') {
     const isAward = item.variant === 'award-gold';
     return (

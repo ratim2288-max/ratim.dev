@@ -23,7 +23,7 @@ export function GlassFolders({
     if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       return {};
     }
-    return { projects: true, certificates: true, achievements: true };
+    return { projects: true, certificates: true };
   });
 
   const clearTimers = () => {
@@ -39,7 +39,7 @@ export function GlassFolders({
       return undefined;
     }
 
-    const order = ['projects', 'certificates', 'achievements'];
+    const order = ['projects', 'certificates'];
     let hasPlayed = false;
 
     const observer = new IntersectionObserver(
@@ -63,7 +63,7 @@ export function GlassFolders({
           clearTimers();
           setOpenId(null);
           setMenuId(null);
-          setDropReady({ projects: true, certificates: true, achievements: true });
+          setDropReady({ projects: true, certificates: true });
         }
       },
       { threshold: 0.32 }
@@ -97,17 +97,6 @@ export function GlassFolders({
         title: c.title[lang] || c.title.en,
         content: <CertificateArtwork item={c} lang={lang} />,
         onOpen: () => onSelectCertificate(c),
-      })),
-    },
-    {
-      id: 'achievements',
-      count: achievements.length,
-      label: copy.folders.awards,
-      items: achievements.slice(0, 3).map((a) => ({
-        key: a.id,
-        title: a.title[lang] || a.title.en,
-        content: <CertificateArtwork item={a} lang={lang} />,
-        onOpen: () => onSelectCertificate(a),
       })),
     },
   ];
