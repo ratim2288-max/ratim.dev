@@ -156,7 +156,7 @@ function createBackCardTexture() {
   ctx.fillStyle = '#f2eee7';
   ctx.font = '800 24px "Space Grotesk", Arial, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('PASS • 2026', 141, 74);
+  ctx.fillText('PASS • 2027', 141, 74);
 
   // Top-right matching </> hexagon badge identical to front card
   drawHexagon(ctx, 718, 65, 32);
